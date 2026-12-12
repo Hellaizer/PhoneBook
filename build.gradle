@@ -1,0 +1,52 @@
+plugins {
+    id 'application'
+}
+
+def platform = providers.gradleProperty('targetPlatform').getOrElse(
+        System.getProperty('os.name').toLowerCase().contains('windows') ? 'win' : 'linux')
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_16
+    targetCompatibility = JavaVersion.VERSION_16
+}
+
+dependencies {
+    implementation fileTree('dependencies') {
+        include "javafx-*-${platform}.jar", 'log4j-*.jar'
+    }
+    testImplementation files('dependencies/junit-platform-console-standalone-1.11.4.jar')
+}
+
+application {
+    mainClass = 'book.Launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 16
+}
+
+test {
+    useJUnitPlatform()
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+    options.addBooleanOption('Xdoclint:all,-missing', true)
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': application.mainClass.get(),
+                'Class-Path': configurations.runtimeClasspath.files.collect { 'lib/' + it.name }.sort().join(' ')
+    }
+}
+
+tasks.register('portable', Sync) {
+    dependsOn jar
+    into layout.buildDirectory.dir('portable')
+    from tasks.jar
+    into('lib') { from configurations.runtimeClasspath }
+}

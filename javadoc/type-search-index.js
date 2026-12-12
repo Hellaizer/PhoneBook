@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"book","l":"BinaryStore"},{"p":"book","l":"Contact"},{"p":"book","l":"ContactEditor"},{"p":"book","l":"Directory"},{"p":"book","l":"Launcher"},{"p":"book","l":"Phone"},{"p":"book","l":"PhoneBookApp"},{"p":"book","l":"ContactEditor.PhoneRow"}];updateSearchResults();
